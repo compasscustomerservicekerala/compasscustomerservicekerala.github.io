@@ -3,116 +3,1041 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LexiPulse Daily — Daily Word Puzzles &amp; Vocabulary</title>
+  <title>LexiPulse Daily — Daily English Vocabulary &amp; Word Puzzles</title>
+  <meta name="description" content="Sharpen your English vocabulary in minutes a day. Play 7 word puzzles including Word Cross Wheel, 5-Letter Word Guess, and Grid Search, with 84 curated words, IPA phonetics, and audio." />
+  <meta property="og:title" content="LexiPulse Daily — Vocabulary &amp; Word Puzzles" />
+  <meta property="og:description" content="Daily word mastery, etymology, native pronunciation, and 7 engaging word puzzles for Android." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://compasscustomerservicekerala.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='26 26 56 56'%3E%3Crect x='26' y='26' width='56' height='56' rx='12' fill='%23FFFFFF'/%3E%3Cpath fill='%232B4C7E' d='M35.5,31H47.5A4.5,4.5 0 0,1 52,35.5V47.5A4.5,4.5 0 0,1 47.5,52H35.5A4.5,4.5 0 0,1 31,47.5V35.5A4.5,4.5 0 0,1 35.5,31Z'/%3E%3Cpath fill='%23FFFFFF' d='M37.4,35.8H40.5V44.3H46.4V47.2H37.4Z'/%3E%3Cpath fill='%23EFECE4' stroke='%23DDD8CC' stroke-width='1' d='M60.5,31.5H72.5A4,4 0 0,1 76.5,35.5V47.5A4,4 0 0,1 72.5,51.5H60.5A4,4 0 0,1 56.5,47.5V35.5A4,4 0 0,1 60.5,31.5Z'/%3E%3Cpath fill='%2323272F' d='M62.1,35.8H71.0V38.5H65.1V40.2H70.0V42.8H65.1V44.5H71.0V47.2H62.1Z'/%3E%3Cpath fill='%23D88C27' d='M35.5,56H47.5A4.5,4.5 0 0,1 52,60.5V72.5A4.5,4.5 0 0,1 47.5,77H35.5A4.5,4.5 0 0,1 31,72.5V60.5A4.5,4.5 0 0,1 35.5,56Z'/%3E%3Cpath fill='%232D1B04' d='M36.6,60.8H40.0L41.5,63.7L43.0,60.8H46.4L43.2,66.4L46.6,72.2H43.2L41.5,69.1L39.8,72.2H36.4L39.8,66.4Z'/%3E%3Cpath fill='%231F6E58' d='M60.5,56H72.5A4.5,4.5 0 0,1 77,60.5V72.5A4.5,4.5 0 0,1 72.5,77H60.5A4.5,4.5 0 0,1 56,72.5V60.5A4.5,4.5 0 0,1 60.5,56Z'/%3E%3Cpath fill='%23FFFFFF' d='M62.6,60.8H70.4V63.3H68.0V69.7H70.4V72.2H62.6V69.7H65.0V63.3H62.6Z'/%3E%3C/svg%3E" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff;
+      --paper: #faf9f6;
+      --text: #1c2331;
+      --muted: #566071;
+      --border: #e5e7ec;
+      --slate: #2b4c7e;
+      --teal: #1f6e58;
+      --amber: #c77b18;
+      --correct: #2e8555;
+      --present: #d48a1f;
+      --absent: #687385;
+      --phone-shell: #fdfcfa;
+      --phone-border: #d7dbe3;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151922;
+        --paper: #1b202b;
+        --text: #eef1f6;
+        --muted: #a1aab8;
+        --border: #2a3140;
+        --slate: #7aa2e3;
+        --teal: #58b99d;
+        --amber: #e2a44a;
+        --correct: #3ca36b;
+        --present: #d8952e;
+        --absent: #4a5364;
+        --phone-shell: #191e29;
+        --phone-border: #31394a;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #172247 0%, #0b101e 55%, #060913 100%);
-      color: #f4f6fa;
-      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--slate);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid #e2e4e8;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--slate);
+      color: #ffffff !important;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none !important;
+      transition: opacity 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 680px) {
+      .nav-hide-mobile {
+        display: none;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 36px 0 44px;
+        gap: 36px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .play-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .play-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .play-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.78;
+      line-height: 1.1;
+    }
+
+    .play-title {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .text-link {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--slate);
+      padding: 8px 4px;
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Interactive App Preview Phone Frame */
+    .preview-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 28px;
+      border: 1.5px solid var(--phone-border);
+      background: var(--phone-shell);
+      padding: 18px 18px 20px;
+      box-shadow: 0 20px 50px rgba(28, 35, 49, 0.07);
+    }
+
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .preview-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .preview-tab {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preview-tab.active {
+      background: var(--slate);
+      border-color: var(--slate);
+      color: #ffffff;
+    }
+
+    .word-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .word-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .ipa-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .mini-pill-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-pill-btn:hover {
+      border-color: var(--slate);
+      color: var(--slate);
+    }
+
+    .word-def {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin: 0 0 12px;
+      line-height: 1.55;
+    }
+
+    .word-root {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mini interactive Word Guess inside Phone */
+    .guess-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 12px 0 14px;
+    }
+
+    .guess-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .guess-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
     }
-    .card {
-      max-width: 680px;
-      width: 100%;
-      background: rgba(19, 27, 46, 0.92);
-      border: 1px solid #293657;
-      border-radius: 24px;
-      padding: 36px 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    .cell-correct {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #ffffff;
     }
-    .pill {
-      display: inline-block;
-      background: #0e2b1e;
-      color: #5af2c4;
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      padding: 6px 14px;
+
+    .cell-present {
+      background: var(--present);
+      border-color: var(--present);
+      color: #ffffff;
+    }
+
+    .cell-absent {
+      background: var(--absent);
+      border-color: var(--absent);
+      color: #ffffff;
+    }
+
+    .guess-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .guess-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-family: Georgia, serif;
-      font-size: 36px;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-    h1 span { color: #f5c451; }
-    p.lead {
-      color: #aab8d6;
-      font-size: 16px;
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .tile {
-      background: #1b2540;
-      border: 1px solid #293657;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 14px;
-      color: #dce4f5;
-    }
-    .tile strong { display: block; color: #f5c451; margin-bottom: 4px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    .btn-primary {
-      background: #f5c451;
-      color: #1c1400;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 12px 22px;
-      border-radius: 12px;
-    }
-    .btn-secondary {
-      background: #1b2540;
-      color: #f4f6fa;
-      border: 1px solid #35456e;
-      text-decoration: none;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 12px 20px;
-      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      outline: none;
     }
+
+    .guess-input:focus {
+      border-color: var(--slate);
+    }
+
+    .guess-submit {
+      border: none;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .guess-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      min-height: 1.2em;
+    }
+
+    /* Key Facts Hairline Strip */
+    .facts-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .facts-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .fact-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .fact-label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .fact-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Editorial Sections */
+    .section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 58ch;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Open List Rows (Zero Box Grids) */
+    .feature-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 16px 32px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    @media (max-width: 680px) {
+      .feature-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .feature-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-slate { background: var(--slate); }
+    .dot-teal { background: var(--teal); }
+    .dot-amber { background: var(--amber); }
+
+    .feature-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Decks Two-Column Index */
+    .decks-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 48px;
+    }
+
+    @media (max-width: 720px) {
+      .decks-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .deck-item {
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .deck-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .deck-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .deck-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate);
+    }
+
+    .deck-tag-pro {
+      color: var(--amber);
+    }
+
+    .deck-sub {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Final Download Band */
+    .cta-section {
+      padding: 58px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-copy {
+      max-width: 54ch;
+    }
+
+    .cta-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Footer */
     footer {
-      border-top: 1px solid #293657;
-      padding-top: 16px;
-      font-size: 13px;
-      color: #9aa8c7;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
-    footer a { color: #f5c451; text-decoration: none; }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="pill">Official App Website</span>
-    <h1>LexiPulse <span>Daily</span></h1>
-    <p class="lead">
-      Sharpen your mind in 5 minutes a day with daily English word puzzles, curated vocabulary collections,
-      and native pronunciation audio.
-    </p>
-    <div class="grid">
-      <div class="tile"><strong>5 Puzzle Modes</strong>Word Guess, Word Cross Wheel, 8-Way Grid Search, Word Scramble &amp; Daily Quiz.</div>
-      <div class="tile"><strong>Audio Lexicon</strong>84+ curated words with IPA phonetics and US, UK, CA &amp; AU spoken audio.</div>
-      <div class="tile"><strong>Calm &amp; Ad-Optional</strong>Zero forced popup interruptions. Build streaks, XP ranks &amp; Streak Shields.</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <svg class="brand-logo" viewBox="26 26 56 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LexiPulse Daily logo">
+          <rect x="26" y="26" width="56" height="56" rx="12" fill="#FFFFFF" />
+          <path fill="#1A3356" d="M35.5,32.8 H47.5 A4.5,4.5 0 0,1 52,37.3 V49.3 A4.5,4.5 0 0,1 47.5,53.8 H35.5 A4.5,4.5 0 0,1 31,49.3 V37.3 A4.5,4.5 0 0,1 35.5,32.8 Z" />
+          <path fill="#D4CFC3" d="M60.5,32.8 H72.5 A4.5,4.5 0 0,1 77,37.3 V49.3 A4.5,4.5 0 0,1 72.5,53.8 H60.5 A4.5,4.5 0 0,1 56,49.3 V37.3 A4.5,4.5 0 0,1 60.5,32.8 Z" />
+          <path fill="#AD6D18" d="M35.5,57.8 H47.5 A4.5,4.5 0 0,1 52,62.3 V74.3 A4.5,4.5 0 0,1 47.5,78.8 H35.5 A4.5,4.5 0 0,1 31,74.3 V62.3 A4.5,4.5 0 0,1 35.5,57.8 Z" />
+          <path fill="#144D3D" d="M60.5,57.8 H72.5 A4.5,4.5 0 0,1 77,62.3 V74.3 A4.5,4.5 0 0,1 72.5,78.8 H60.5 A4.5,4.5 0 0,1 56,74.3 V62.3 A4.5,4.5 0 0,1 60.5,57.8 Z" />
+          <path fill="#2B4C7E" d="M35.5,31 H47.5 A4.5,4.5 0 0,1 52,35.5 V47.5 A4.5,4.5 0 0,1 47.5,52 H35.5 A4.5,4.5 0 0,1 31,47.5 V35.5 A4.5,4.5 0 0,1 35.5,31 Z" />
+          <path fill="#FFFFFF" d="M37.4,35.8 H40.5 V44.3 H46.4 V47.2 H37.4 Z" />
+          <path fill="#EFECE4" stroke="#DDD8CC" stroke-width="1" d="M60.5,31.5 H72.5 A4,4 0 0,1 76.5,35.5 V47.5 A4,4 0 0,1 72.5,51.5 H60.5 A4,4 0 0,1 56.5,47.5 V35.5 A4,4 0 0,1 60.5,31.5 Z" />
+          <path fill="#23272F" d="M62.1,35.8 H71.0 V38.5 H65.1 V40.2 H70.0 V42.8 H65.1 V44.5 H71.0 V47.2 H62.1 Z" />
+          <path fill="#D88C27" d="M35.5,56 H47.5 A4.5,4.5 0 0,1 52,60.5 V72.5 A4.5,4.5 0 0,1 47.5,77 H35.5 A4.5,4.5 0 0,1 31,72.5 V60.5 A4.5,4.5 0 0,1 35.5,56 Z" />
+          <path fill="#2D1B04" d="M36.6,60.8 H40.0 L41.5,63.7 L43.0,60.8 H46.4 L43.2,66.4 L46.6,72.2 H43.2 L41.5,69.1 L39.8,72.2 H36.4 L39.8,66.4 Z" />
+          <path fill="#1F6E58" d="M60.5,56 H72.5 A4.5,4.5 0 0,1 77,60.5 V72.5 A4.5,4.5 0 0,1 72.5,77 H60.5 A4.5,4.5 0 0,1 56,72.5 V60.5 A4.5,4.5 0 0,1 60.5,56 Z" />
+          <path fill="#FFFFFF" d="M62.6,60.8 H70.4 V63.3 H68.0 V69.7 H70.4 V72.2 H62.6 V69.7 H65.0 V63.3 H62.6 Z" />
+        </svg>
+        <span>LexiPulse Daily</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-hide-mobile" href="#games">Games</a>
+        <a class="nav-hide-mobile" href="#decks">Word Decks</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.lexipulsedaily" target="_blank" rel="noopener noreferrer">Download</a>
+      </nav>
     </div>
-    <div class="actions">
-      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.lexipulsedaily">Get on Google Play</a>
-      <a class="btn-secondary" href="https://sites.google.com/view/lexipulse-daily-privacy/home">Privacy Policy</a>
-    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Android Word Games &amp; Lexicon</span>
+        <h1>Build a sharper vocabulary in five calm minutes a day.</h1>
+        <p class="hero-lead">
+          LexiPulse Daily pairs curated English vocabulary—complete with roots, IPA phonetics, and native speech—with 7 brisk word puzzles designed for thoughtful daily play.
+        </p>
+        <div class="hero-actions">
+          <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.lexipulsedaily" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.535.236-1.01.609-1.335zm1.08-.652L16.38 7.77l-2.063 2.063-9.628-8.671zm9.628 11.175l2.063 2.063-11.69 6.608 9.627-8.671zM17.34 8.313l3.153 1.784c1.196.676 1.196 2.13 0 2.806l-3.153 1.784-2.29-2.29 2.29-4.084z"/>
+            </svg>
+            <span>
+              <span class="play-sub">Get it on</span>
+              <span class="play-title">Google Play</span>
+            </span>
+          </a>
+          <a class="text-link" href="#games">Explore the 7 games &rarr;</a>
+        </div>
+        <div class="hero-meta">
+          Free download &middot; Android 7.0+ &middot; No account or login required
+        </div>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="phone-frame" aria-label="Interactive LexiPulse Daily preview">
+          <div class="phone-top">
+            <span>Interactive Preview</span>
+            <span>LexiPulse Daily</span>
+          </div>
+          <div class="preview-tabs">
+            <button type="button" class="preview-tab active" data-tab="word">Word of the Day</button>
+            <button type="button" class="preview-tab" data-tab="guess">Try Word Guess</button>
+          </div>
+
+          <div id="tab-word">
+            <div class="word-tag">Editorial Pulse &middot; C2 Mastery</div>
+            <h3 class="word-title">Perspicacious</h3>
+            <div class="ipa-row">
+              <span id="ipa-text">/ˌpɜːrspɪˈkeɪʃəs/</span>
+              <button type="button" class="mini-pill-btn" id="ipa-toggle">US Accent</button>
+              <button type="button" class="mini-pill-btn" id="speak-btn">Listen</button>
+            </div>
+            <p class="word-def">
+              Having a ready, acute insight into and understanding of nuanced or obscure things.
+            </p>
+            <div class="word-root">
+              <strong>Root:</strong> <em>per-</em> ('through') + <em>specere</em> ('to look')
+            </div>
+          </div>
+
+          <div id="tab-guess" hidden>
+            <div class="word-tag">5-Letter Word Guess</div>
+            <p class="word-def" style="margin-bottom: 8px; font-size: 0.85rem; color: var(--muted);">
+              Crack the hidden 5-letter word. Try typing a 5-letter English word below:
+            </p>
+            <div class="guess-grid" id="guess-grid"></div>
+            <form class="guess-controls" id="guess-form">
+              <input type="text" class="guess-input" id="guess-input" maxlength="5" placeholder="LUCID" aria-label="Enter 5-letter word" />
+              <button type="submit" class="guess-submit">Check</button>
+            </form>
+            <div class="guess-hint" id="guess-hint">Clue: Clear, bright, and sharp in thought.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts-strip" aria-label="App Highlights">
+      <div>
+        <div class="fact-num">84</div>
+        <div class="fact-label">Curated Words</div>
+        <div class="fact-sub">Definitions, roots &amp; real examples</div>
+      </div>
+      <div>
+        <div class="fact-num">7</div>
+        <div class="fact-label">Game &amp; Study Modes</div>
+        <div class="fact-sub">Puzzles, flashcards &amp; timed sprints</div>
+      </div>
+      <div>
+        <div class="fact-num">0</div>
+        <div class="fact-label">Forced Popups</div>
+        <div class="fact-sub">Watch ads only for optional rewards</div>
+      </div>
+      <div>
+        <div class="fact-num">5</div>
+        <div class="fact-label">English Dialects</div>
+        <div class="fact-sub">US, UK, Canada, Australia &amp; Global</div>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="section-head">
+        <h2>Seven brisk modes to test what you learn</h2>
+        <p class="section-lead">
+          Move beyond passive word lists. Switch freely between calm spatial puzzles, spaced flashcards, and quick daily quizzes.
+        </p>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-row">
+          <div class="feature-name"><span class="dot dot-slate"></span>Word Cross Wheel</div>
+          <p class="feature-desc">Connect letters on a circular wheel across 12 handcrafted intersecting crossword levels.</p>
+        </div>
+        <div class="feature-row">
+          <div class="feature-name"><span class="dot dot-teal"></span>Word Grid Search</div>
+          <p class="feature-desc">Swipe across, down, up, and diagonally through 10 hidden-word puzzle grids.</p>
+        </div>
+        <div class="feature-row">
+          <div class="feature-name"><span class="dot dot-amber"></span>5-Letter Word Guess</div>
+          <p class="feature-desc">Crack hidden 5-letter English words in six tries with clean color feedback and shareable grids.</p>
+        </div>
+        <div class="feature-row">
+          <div class="feature-name"><span class="dot dot-slate"></span>Word Scramble Builder</div>
+          <p class="feature-desc">Rearrange scrambled letter tiles to reconstruct sharp, high-utility vocabulary words.</p>
+        </div>
+        <div class="feature-row">
+          <div class="feature-name"><span class="dot dot-teal"></span>Daily 5-Question Quiz</div>
+          <p class="feature-desc">Test meaning, context fill-in-the-blanks, and synonyms while earning double Coins.</p>
+        </div>
+        <div class="feature-row">
+          <div class="feature-name"><span class="dot dot-amber"></span>3D Flashcard Studio</div>
+          <p class="feature-desc">Flip tactile study cards, play native pronunciation slowly or at full speed, and mark words mastered.</p>
+        </div>
+        <div class="feature-row">
+          <div class="feature-name"><span class="dot dot-slate"></span>60-Second Speed Sprint</div>
+          <p class="feature-desc">Race the clock through rapid-fire vocabulary prompts and beat your personal best score.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="decks">
+      <div class="section-head">
+        <h2>Seven themed collections built for real reading &amp; speech</h2>
+        <p class="section-lead">
+          Start with five open core decks right away, and unlock Pro Packs permanently using earned Coins or for 24 hours via an optional rewarded video.
+        </p>
+      </div>
+
+      <div class="decks-cols">
+        <div class="deck-item">
+          <div class="deck-top">
+            <span class="deck-title">Editorial Pulse</span>
+            <span class="deck-tag">Core &middot; Open</span>
+          </div>
+          <p class="deck-sub">High-impact words seen across NYT, BBC, The Economist, and FT.</p>
+        </div>
+        <div class="deck-item">
+          <div class="deck-top">
+            <span class="deck-title">Executive Edge</span>
+            <span class="deck-tag">Career &middot; Open</span>
+          </div>
+          <p class="deck-sub">Crisp leadership, strategy, and workplace persuasion.</p>
+        </div>
+        <div class="deck-item">
+          <div class="deck-top">
+            <span class="deck-title">Literary &amp; Poetic</span>
+            <span class="deck-tag">Style &middot; Open</span>
+          </div>
+          <p class="deck-sub">Evocative prose and vivid descriptive craft.</p>
+        </div>
+        <div class="deck-item">
+          <div class="deck-top">
+            <span class="deck-title">SAT / GRE Precision</span>
+            <span class="deck-tag">Exam &middot; Open</span>
+          </div>
+          <p class="deck-sub">High-yield analytical and scholarly vocabulary.</p>
+        </div>
+        <div class="deck-item">
+          <div class="deck-top">
+            <span class="deck-title">Everyday Eloquence</span>
+            <span class="deck-tag">Fluent &middot; Open</span>
+          </div>
+          <p class="deck-sub">Smart, natural upgrades for articulate everyday conversation.</p>
+        </div>
+        <div class="deck-item">
+          <div class="deck-top">
+            <span class="deck-title">Oxbridge Rhetoric</span>
+            <span class="deck-tag deck-tag-pro">Pro Pack</span>
+          </div>
+          <p class="deck-sub">Debate mastery, dialectic, and incisive wit.</p>
+        </div>
+        <div class="deck-item">
+          <div class="deck-top">
+            <span class="deck-title">Mind &amp; Human Nature</span>
+            <span class="deck-tag deck-tag-pro">Pro Pack</span>
+          </div>
+          <p class="deck-sub">Cognitive nuance, motive, and emotional acuity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Built for Calm Daily Habits">
+      <div class="section-head" style="margin-bottom: 18px;">
+        <h2>Private, customizable, and interruption-free</h2>
+      </div>
+      <div class="feature-list">
+        <div class="feature-row">
+          <div class="feature-name"><span class="dot dot-teal"></span>Light, Dark &amp; System Themes</div>
+          <p class="feature-desc">Follows your phone's theme automatically or switches anytime inside Preferences.</p>
+        </div>
+        <div class="feature-row">
+          <div class="feature-name"><span class="dot dot-amber"></span>Custom Study Reminders</div>
+          <p class="feature-desc">Pick the exact hour and minute for a gentle daily nudge, with Streaks and Streak Shields to stay consistent.</p>
+        </div>
+        <div class="feature-row">
+          <div class="feature-name"><span class="dot dot-slate"></span>Local-First Privacy</div>
+          <p class="feature-desc">Your streaks, bookmarks, and scores stay on your device without creating an account.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-copy">
+        <h2>Ready for today's word?</h2>
+        <p>Download LexiPulse Daily free on Google Play and start solving in under a minute.</p>
+      </div>
+      <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.lexipulsedaily" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.535.236-1.01.609-1.335zm1.08-.652L16.38 7.77l-2.063 2.063-9.628-8.671zm9.628 11.175l2.063 2.063-11.69 6.608 9.627-8.671zM17.34 8.313l3.153 1.784c1.196.676 1.196 2.13 0 2.806l-3.153 1.784-2.29-2.29 2.29-4.084z"/>
+        </svg>
+        <span>
+          <span class="play-sub">Get it on</span>
+          <span class="play-title">Google Play</span>
+        </span>
+      </a>
+    </section>
+
     <footer>
-      Developer Contact: <a href="mailto:compasscustomerservicekerala@gmail.com">compasscustomerservicekerala@gmail.com</a>
+      <span>&copy; 2026 LexiPulse Daily &middot; Package <code>com.lexipulsedaily</code></span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:compasscustomerservicekerala@gmail.com">compasscustomerservicekerala@gmail.com</a>
+      </div>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.preview-tab');
+      var tabWord = document.getElementById('tab-word');
+      var tabGuess = document.getElementById('tab-guess');
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var target = btn.getAttribute('data-tab');
+          tabWord.hidden = target !== 'word';
+          tabGuess.hidden = target !== 'guess';
+        });
+      });
+
+      var isUk = false;
+      var ipaText = document.getElementById('ipa-text');
+      var ipaToggle = document.getElementById('ipa-toggle');
+      var speakBtn = document.getElementById('speak-btn');
+
+      ipaToggle.addEventListener('click', function () {
+        isUk = !isUk;
+        ipaText.textContent = isUk ? '/ˌpɜːspɪˈkeɪʃəs/' : '/ˌpɜːrspɪˈkeɪʃəs/';
+        ipaToggle.textContent = isUk ? 'UK Accent' : 'US Accent';
+      });
+
+      speakBtn.addEventListener('click', function () {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          var msg = new SpeechSynthesisUtterance('Perspicacious');
+          msg.lang = isUk ? 'en-GB' : 'en-US';
+          msg.rate = 0.92;
+          window.speechSynthesis.speak(msg);
+        }
+      });
+
+      var targetWord = 'LUCID';
+      var rows = [
+        { word: 'ACUTE', states: ['absent', 'present', 'present', 'absent', 'absent'] }
+      ];
+      var guessGrid = document.getElementById('guess-grid');
+      var guessForm = document.getElementById('guess-form');
+      var guessInput = document.getElementById('guess-input');
+      var guessHint = document.getElementById('guess-hint');
+
+      function evaluateGuess(guess, target) {
+        var result = ['absent', 'absent', 'absent', 'absent', 'absent'];
+        var counts = {};
+        for (var i = 0; i < 5; i++) {
+          if (guess[i] === target[i]) {
+            result[i] = 'correct';
+          } else {
+            counts[target[i]] = (counts[target[i]] || 0) + 1;
+          }
+        }
+        for (var j = 0; j < 5; j++) {
+          if (result[j] === 'correct') continue;
+          if (counts[guess[j]] > 0) {
+            result[j] = 'present';
+            counts[guess[j]]--;
+          }
+        }
+        return result;
+      }
+
+      function renderGrid() {
+        guessGrid.innerHTML = '';
+        for (var r = 0; r < 3; r++) {
+          var rowEl = document.createElement('div');
+          rowEl.className = 'guess-row';
+          var entry = rows[r];
+          for (var c = 0; c < 5; c++) {
+            var cell = document.createElement('div');
+            cell.className = 'guess-cell';
+            if (entry) {
+              cell.textContent = entry.word[c];
+              cell.classList.add('cell-' + entry.states[c]);
+            }
+            rowEl.appendChild(cell);
+          }
+          guessGrid.appendChild(rowEl);
+        }
+      }
+
+      guessForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = (guessInput.value || '').toUpperCase().replace(/[^A-Z]/g, '');
+        if (val.length !== 5) {
+          guessHint.textContent = 'Enter a 5-letter English word.';
+          return;
+        }
+        if (rows.length >= 3) {
+          rows = [{ word: 'ACUTE', states: ['absent', 'present', 'present', 'absent', 'absent'] }];
+        }
+        var states = evaluateGuess(val, targetWord);
+        rows.push({ word: val, states: states });
+        guessInput.value = '';
+        renderGrid();
+        if (val === targetWord) {
+          guessHint.textContent = 'Solved! Play full daily puzzles in LexiPulse Daily.';
+        } else if (rows.length >= 3) {
+          guessHint.textContent = 'Word was LUCID! Tap Check again to reset preview.';
+        } else {
+          guessHint.textContent = 'Nice try — green means right spot, amber means wrong spot.';
+        }
+      });
+
+      renderGrid();
+    })();
+  </script>
 </body>
 </html>
